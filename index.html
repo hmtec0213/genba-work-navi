@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071b17">
+<title>現場作業ナビ｜スマホ版</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span>⚙</span> 現場作業ナビ</div>
+  <div class="online"><i id="dot"></i><span id="connection">接続確認中</span></div>
+</header>
+<main>
+  <section class="map-screen" id="mapScreen">
+    <div class="heading"><div><small>DEMO FACTORY</small><h1>工場敷地図</h1></div><span class="sample">サンプル</span></div>
+    <div class="map-wrap">
+      <svg class="map" viewBox="0 0 720 560" aria-label="架空の工場敷地図">
+        <rect width="720" height="560" fill="#dce7d8"/>
+        <path d="M0 65H720 M0 490H720 M55 0V560 M665 0V560" stroke="#fff" stroke-width="24"/>
+        <path d="M0 65H720 M0 490H720 M55 0V560 M665 0V560" stroke="#aab8ae" stroke-width="2" stroke-dasharray="12 10"/>
+        <rect x="92" y="100" width="230" height="150" rx="12" fill="#b8c5c2" stroke="#667c78" stroke-width="4"/><rect x="108" y="116" width="198" height="118" rx="6" fill="#d7e0dd"/><text x="207" y="180" text-anchor="middle" class="building">第1製造棟</text>
+        <rect x="390" y="105" width="215" height="135" rx="12" fill="#b8c5c2" stroke="#667c78" stroke-width="4"/><rect x="406" y="121" width="183" height="103" rx="6" fill="#d7e0dd"/><text x="497" y="177" text-anchor="middle" class="building">機械室</text>
+        <rect x="115" y="310" width="190" height="125" rx="12" fill="#b8c5c2" stroke="#667c78" stroke-width="4"/><rect x="131" y="326" width="158" height="93" rx="6" fill="#d7e0dd"/><text x="210" y="379" text-anchor="middle" class="building">ポンプ棟</text>
+        <rect x="405" y="315" width="190" height="120" rx="12" fill="#b8c5c2" stroke="#667c78" stroke-width="4"/><rect x="421" y="331" width="158" height="88" rx="6" fill="#d7e0dd"/><text x="500" y="380" text-anchor="middle" class="building">資材置場</text>
+        <path d="M322 175H390 M305 370H405 M210 250V310 M500 240V315" stroke="#8ca39a" stroke-width="12" stroke-linecap="round"/>
+        <g fill="#7ca18a"><circle cx="355" cy="80" r="18"/><circle cx="625" cy="280" r="22"/><circle cx="80" cy="275" r="16"/><circle cx="350" cy="455" r="18"/></g>
+        <g class="pin selected" data-point="A" tabindex="0"><circle cx="155" cy="140" r="29"/><text x="155" y="149">A</text></g>
+        <g class="pin" data-point="B" tabindex="0"><circle cx="535" cy="145" r="29"/><text x="535" y="154">B</text></g>
+        <g class="pin" data-point="C" tabindex="0"><circle cx="215" cy="365" r="29"/><text x="215" y="374">C</text></g>
+        <g class="pin" data-point="D" tabindex="0"><circle cx="505" cy="370" r="29"/><text x="505" y="379">D</text></g>
+      </svg>
+    </div>
+    <p class="map-help">地図の A〜D をタップして作業場所を選択</p>
+    <div class="point-tabs">
+      <button class="point-tab active" data-point="A"><b>A</b><span>配管点検</span></button>
+      <button class="point-tab" data-point="B"><b>B</b><span>機器整備</span></button>
+      <button class="point-tab" data-point="C"><b>C</b><span>バルブ交換</span></button>
+      <button class="point-tab" data-point="D"><b>D</b><span>設備清掃</span></button>
+    </div>
+  </section>
+  <section class="detail-screen" id="detailScreen">
+    <div class="detail-top">
+      <button class="back" id="backBtn">‹ 地図に戻る</button>
+      <span id="status" class="status">未着手</span>
+    </div>
+    <small class="eyebrow" id="pointLabel">WORK ORDER / A</small>
+    <h1 id="title">A地点：配管点検</h1>
+    <div class="stats">
+      <div><small>作業数量</small><strong id="qty">10<span>か所</span></strong></div>
+      <div><small>予定時間</small><strong id="hours">4<span>時間</span></strong></div>
+      <div><small>必要人数</small><strong id="people">2<span>人</span></strong></div>
+    </div>
+    <article class="card"><h2>作業内容</h2><p id="description"></p></article>
+    <article class="card"><h2>必要な道具・材料</h2><ul id="tools"></ul></article>
+    <article class="card"><h2>作業前の確認</h2><ul id="safety"></ul></article>
+    <article class="card">
+      <div class="check-head"><h2>作業チェック</h2><span id="checkCount">0 / 4</span></div>
+      <div id="checks" class="checks"></div>
+      <label class="memo-label" for="memo">作業メモ</label>
+      <textarea id="memo" rows="3" placeholder="申し送り・気づいたことを入力"></textarea>
+      <button id="doneBtn" class="done-btn">✓ 作業完了を登録</button>
+      <p class="local-note">入力内容はこのスマホ内に保存されます。</p>
+    </article>
+    <article class="card admin"><h2>管理者用</h2><button id="editBtn" class="edit-btn">この地点の作業情報を編集</button></article>
+  </section>
+</main>
+<nav class="bottom-nav">
+  <button id="navMap" class="nav-item active">⌖<span>地図</span></button>
+  <button id="navWork" class="nav-item">☷<span>作業詳細</span></button>
+</nav>
+<dialog id="editDialog">
+<form method="dialog" id="editForm">
+  <div class="dialog-head"><h2>作業情報を編集</h2><button class="close" value="cancel">×</button></div>
+  <label>作業名<input id="editName" required></label>
+  <label>作業内容<textarea id="editDescription" rows="3"></textarea></label>
+  <div class="two"><label>数量<input id="editQty" type="number" min="0"></label><label>単位<input id="editUnit"></label></div>
+  <div class="two"><label>予定時間<input id="editHours" type="number" min="0"></label><label>必要人数<input id="editPeople" type="number" min="0"></label></div>
+  <label>必要な道具（1行に1つ）<textarea id="editTools" rows="4"></textarea></label>
+  <button id="saveEdit" class="done-btn" value="default">保存する</button>
+</form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
